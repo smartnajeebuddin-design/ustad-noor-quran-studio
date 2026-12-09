@@ -1,0 +1,6 @@
+{
+  "name": "Ustad Noor — AI Quran Teacher & Live Tafseer Studio",
+  "description": "Personal AI Quran teacher and live tafseer broadcast studio featuring Urdu & English translation, authentic Uthmani ayah display, audio recitation, and visual topic scenes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
