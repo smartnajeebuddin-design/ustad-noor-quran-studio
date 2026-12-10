@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-arabic: "Scheherazade New", "Amiri", "Noto Naskh Arabic", serif;
+  --font-calligraphy: "Scheherazade New", "Amiri", "Noto Naskh Arabic", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  line-height: 2.2;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+  line-height: 2.3;
+  letter-spacing: 0.01em;
+  word-spacing: 0.08em;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.35;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for studio workspace */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 61, 52, 0.16);
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 61, 52, 0.3);
+}
+
+@keyframes ustadPortraitDrift {
+  0%, 100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.032) translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes voiceBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes focusCardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes arabicCalligraphyReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.95);
+    filter: drop-shadow(0 0 0 rgba(231, 198, 120, 0));
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.02);
+    filter: drop-shadow(0 0 18px rgba(231, 198, 120, 0.35));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: drop-shadow(0 0 10px rgba(231, 198, 120, 0.18));
+  }
+}
+
+@keyframes pacedFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.focus-card-enter {
+  animation: focusCardEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.arabic-calligraphy-animate {
+  animation: arabicCalligraphyReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.paced-fade-in {
+  animation: pacedFadeIn 0.28s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.ustad-portrait-motion {
+  animation: ustadPortraitDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.voice-bar {
+  animation: voiceBar 0.75s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
